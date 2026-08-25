@@ -1,0 +1,30 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Binários externos (yt-dlp, ffmpeg, aria2c) — grandes e reconstruíveis a qualquer momento,
+# ver "Binários externos" no README para os comandos de instalação.
+/binaries/
+/src-tauri/binaries/*
+!/src-tauri/binaries/.gitkeep

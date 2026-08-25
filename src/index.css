@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/*
+ * Identidade "Bench Instrument": painel de instrumento de bancada (gunmetal, bone/putty,
+ * safety orange), não dashboard web. `slate` é redefinido como a rampa neutra escura do app
+ * (mesmo papel de cada tom, direção invertida); `orange` é o único acento, reservado para ação
+ * primária, seleção ativa e indicadores "ao vivo" — nunca decoração.
+ */
+@theme {
+  --color-slate-50: #17181c;   /* fundo base do app */
+  --color-slate-100: #1c1e23;  /* barra lateral, toolbar, status bar, cabeçalho de tabela */
+  --color-slate-200: #2a2d35;  /* borda padrão / divisor */
+  --color-slate-300: #3a3e48;  /* borda mais forte / input */
+  --color-slate-400: #868a93;  /* texto apagado / placeholder — >=4.5:1 sobre slate-50/100 */
+  --color-slate-500: #999ca4;  /* texto apagado */
+  --color-slate-600: #adb0b7;  /* texto secundário */
+  --color-slate-700: #bdb9ac;  /* putty — texto de corpo */
+  --color-slate-800: #d8d4c8;  /* texto de destaque */
+  --color-slate-900: #ece8dd;  /* bone — texto primário / títulos */
+  --color-slate-950: #f5f3ec;
+
+  --color-orange-50: #34210f;   /* fundo suave de badge/estado ativo */
+  --color-orange-100: #432912;
+  --color-orange-200: #6b3d15;
+  --color-orange-600: #ff6a1a;  /* safety orange — a única cor de acento */
+  --color-orange-700: #e0590f;
+  --color-orange-800: #b8480c;
+  --color-orange-900: #7a2f08;
+
+  --color-emerald-50: #16241a;
+  --color-emerald-200: #234a2c;
+  --color-emerald-600: #5fc276;
+  --color-emerald-700: #7cd48f;
+  --color-emerald-800: #9fe3ae;
+
+  --color-red-50: #2c1715;
+  --color-red-100: #3a1c19;
+  --color-red-200: #532420;
+  --color-red-600: #ff5f56;
+  --color-red-700: #ff8079;
+  --color-red-800: #ffa39d;
+
+  --color-amber-50: #2b2107;
+  --color-amber-200: #55400c;
+  --color-amber-500: #ffb703;
+  --color-amber-700: #ffcb52;
+  --color-amber-800: #ffdb85;
+
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+}
+
+@layer base {
+  :root {
+    --background: var(--color-slate-50);
+    --foreground: var(--color-slate-900);
+    --card: var(--color-slate-100);
+    --card-foreground: var(--color-slate-900);
+    --popover: var(--color-slate-100);
+    --popover-foreground: var(--color-slate-900);
+    --primary: var(--color-orange-600);
+    --primary-foreground: #1a0f06;
+    --secondary: var(--color-slate-200);
+    --secondary-foreground: var(--color-slate-900);
+    --muted: var(--color-slate-200);
+    --muted-foreground: var(--color-slate-600);
+    --accent: var(--color-slate-200);
+    --accent-foreground: var(--color-slate-900);
+    --destructive: var(--color-red-600);
+    --destructive-foreground: #1a0f06;
+    --border: var(--color-slate-200);
+    --input: var(--color-slate-300);
+    --ring: var(--color-orange-600);
+    --radius: 0.25rem;
+  }
+
+  * {
+    border-color: var(--border);
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    user-select: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  ::selection {
+    background-color: var(--color-orange-700);
+    color: #1a0f06;
+  }
+
+  /* Scrollbars finas e discretas, no espírito de uma ferramenta nativa */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-slate-300);
+    border-radius: 9999px;
+    border: 2px solid var(--color-slate-50);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-slate-400);
+  }
+}
